@@ -1,15 +1,16 @@
 import mysql.connector
 import pandas as pd
+import streamlit as st
 
 def get_connection():
-    connection=mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="Siddhi@0702",
-        database="job_tracker"
-        )
+    connection = mysql.connector.connect(
+        host=st.secrets["mysql"]["host"],
+        user=st.secrets["mysql"]["user"],
+        password=st.secrets["mysql"]["Siddhi@0702"],
+        database=st.secrets["mysql"]["database"],
+        port=st.secrets["mysql"]["port"]
+    )
     return connection
-
 
  # Get All Applications
 def get_applications():
